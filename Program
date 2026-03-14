@@ -1,0 +1,57 @@
+namespace C_sharp_learning;
+
+static class Program {
+    private static int _evenNumber;
+    private static int _oddNumber;
+    private static string longCode;
+    private static string printedCode;
+    
+    public static void Main() {
+
+        for (int i = 0; i < 10000000; i++) {
+            Console.WriteLine(ReturnAtrociousProgram());
+            if (i == 999)
+                Console.WriteLine("""
+                                    return false;
+                                        }
+                                  """);
+        }
+        
+    }
+
+    private static string ReturnAtrociousProgram() {
+
+        if (_evenNumber != 0) {
+            _evenNumber++;
+        }
+        
+        if (_evenNumber % 2 != 0) {
+            _evenNumber++;
+        }
+
+        _oddNumber = _evenNumber + 1;
+
+        if (_evenNumber == 0) {
+
+            longCode = """
+                            private static bool IsNumberEven(int numberChecked) {
+                       if (numberChecked == 0)
+                            return true;
+                       if (numberChecked == 1)
+                            return false;
+                       """;
+            _evenNumber++;
+        }
+        else {
+
+            longCode = $"""
+                       if (numberChecked == {_evenNumber})
+                            return true;
+                       if (numberChecked == {_oddNumber})
+                            return false;
+                       """;
+        }
+        
+        return longCode;
+    }
+}
